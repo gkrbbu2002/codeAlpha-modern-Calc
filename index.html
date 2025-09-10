@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Gaurav-Calc codeAlpha - Scientific Modern Calculator</title>
+    <link href="./output.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="calculator.css">
+</head>
+<body>
+    <div class="calculator-page">
+        <div class="calculator" id="calculator">
+            <!-- Branding -->
+            <div class="branding">
+                <div class="brand-main">GAURAV-CALC</div>
+                <div class="brand-model">CA/SE1/2534 codeAlpha</div>
+                <div class="brand-edition">NEW-GENERATION</div>
+            </div>
+
+            <!-- Display -->
+            <div class="display-container">
+                <div class="display">
+                    <div class="display-equation" id="equation"></div>
+                    <div class="display-result" id="result">0</div>
+                </div>
+                <div class="indicator shift-indicator" id="shift-indicator" style="display: none;">SHIFT</div>
+                <div class="indicator alpha-indicator" id="alpha-indicator" style="display: none;">ALPHA</div>
+            </div>
+
+            <!-- Buttons Grid -->
+            <div class="buttons">
+                <!-- Row 1 -->
+                <button class="btn btn-shift" data-func="shift" data-testid="button-shift">
+                    <div class="btn-main">SHIFT</div>
+                </button>
+                <button class="btn btn-alpha" data-func="alpha" data-testid="button-alpha">
+                    <div class="btn-main">ALPHA</div>
+                </button>
+                <button class="btn btn-standard" data-func="mode" data-testid="button-mode">
+                    <div class="btn-secondary shift-label">SETUP</div>
+                    <div class="btn-main">MODE</div>
+                </button>
+                <button class="btn btn-standard" data-func="on" data-testid="button-on">
+                    <div class="btn-secondary shift-label">OFF</div>
+                    <div class="btn-main">ON</div>
+                </button>
+                <button class="btn btn-del" data-func="del" data-testid="button-del">
+                    <div class="btn-main">DEL</div>
+                </button>
+                <button class="btn btn-ac" data-func="ac" data-testid="button-ac">
+                    <div class="btn-main">AC</div>
+                </button>
+
+                <!-- Row 2 -->
+                <button class="btn btn-standard" data-func="frac" data-testid="button-frac">
+                    <div class="btn-secondary shift-label">√</div>
+                    <div class="btn-main">x⁻¹</div>
+                </button>
+                <button class="btn btn-standard" data-func="ncr" data-testid="button-ncr">
+                    <div class="btn-secondary shift-label">nPr</div>
+                    <div class="btn-main">nCr</div>
+                </button>
+                <button class="btn btn-standard" data-func="pol" data-testid="button-pol">
+                    <div class="btn-secondary shift-label">Rec</div>
+                    <div class="btn-main">Pol</div>
+                </button>
+                <button class="btn btn-standard" data-func="power3" data-testid="button-power3">
+                    <div class="btn-secondary shift-label">∛</div>
+                    <div class="btn-main">x³</div>
+                </button>
+                <button class="btn btn-standard" data-func="power" data-testid="button-power">
+                    <div class="btn-secondary shift-label">ʸ√x</div>
+                    <div class="btn-main">xʸ</div>
+                </button>
+                <button class="btn btn-standard" data-func="leftparen" data-testid="button-leftparen">
+                    <div class="btn-main">(</div>
+                </button>
+
+                <!-- Row 3 -->
+                <button class="btn btn-standard" data-func="abs" data-testid="button-abs">
+                    <div class="btn-secondary shift-label">d/dx</div>
+                    <div class="btn-main">Ab/c</div>
+                </button>
+                <button class="btn btn-standard" data-func="factorial" data-testid="button-factorial">
+                    <div class="btn-secondary shift-label">RanInt</div>
+                    <div class="btn-main">x!</div>
+                </button>
+                <button class="btn btn-standard" data-func="leftarrow" data-testid="button-leftarrow">
+                    <div class="btn-secondary shift-label">←</div>
+                    <div class="btn-main">←</div>
+                </button>
+                <button class="btn btn-standard" data-func="rightarrow" data-testid="button-rightarrow">
+                    <div class="btn-secondary shift-label">→</div>
+                    <div class="btn-main">→</div>
+                </button>
+                <button class="btn btn-standard" data-func="square" data-testid="button-square">
+                    <div class="btn-secondary shift-label">√</div>
+                    <div class="btn-main">x²</div>
+                </button>
+                <button class="btn btn-standard" data-func="rightparen" data-testid="button-rightparen">
+                    <div class="btn-main">)</div>
+                </button>
+
+                <!-- Row 4 -->
+                <button class="btn btn-standard" data-func="hyp" data-testid="button-hyp">
+                    <div class="btn-secondary shift-label">sinh</div>
+                    <div class="btn-main">hyp</div>
+                </button>
+                <button class="btn btn-standard" data-func="sin" data-testid="button-sin">
+                    <div class="btn-secondary shift-label">sin⁻¹</div>
+                    <div class="btn-main">sin</div>
+                </button>
+                <button class="btn btn-standard" data-func="cos" data-testid="button-cos">
+                    <div class="btn-secondary shift-label">cos⁻¹</div>
+                    <div class="btn-main">cos</div>
+                </button>
+                <button class="btn btn-standard" data-func="tan" data-testid="button-tan">
+                    <div class="btn-secondary shift-label">tan⁻¹</div>
+                    <div class="btn-main">tan</div>
+                </button>
+                <button class="btn btn-standard" data-func="rcl" data-testid="button-rcl">
+                    <div class="btn-secondary shift-label">STO</div>
+                    <div class="btn-main">RCL</div>
+                </button>
+                <button class="btn btn-standard" data-func="eng" data-testid="button-eng">
+                    <div class="btn-secondary shift-label">←</div>
+                    <div class="btn-main">ENG</div>
+                </button>
+
+                <!-- Row 5 -->
+                <button class="btn btn-standard" data-func="log" data-testid="button-log">
+                    <div class="btn-secondary shift-label">10ˣ</div>
+                    <div class="btn-main">log</div>
+                </button>
+                <button class="btn btn-standard" data-func="ln" data-testid="button-ln">
+                    <div class="btn-secondary shift-label">eˣ</div>
+                    <div class="btn-main">ln</div>
+                </button>
+                <button class="btn btn-standard" data-func="uparrow" data-testid="button-uparrow">
+                    <div class="btn-secondary shift-label">↑</div>
+                    <div class="btn-main">(-)</div>
+                </button>
+                <button class="btn btn-standard" data-func="downarrow" data-testid="button-downarrow">
+                    <div class="btn-secondary shift-label">↓</div>
+                    <div class="btn-main">°'"</div>
+                </button>
+                <button class="btn btn-standard" data-func="m+" data-testid="button-m-plus">
+                    <div class="btn-secondary shift-label">M-</div>
+                    <div class="btn-main">M+</div>
+                </button>
+                <button class="btn btn-standard" data-func="divide" data-testid="button-divide">
+                    <div class="btn-main">÷</div>
+                </button>
+
+                <!-- Row 6 -->
+                <button class="btn btn-standard" data-func="ans" data-testid="button-ans">
+                    <div class="btn-secondary shift-label">DRG</div>
+                    <div class="btn-main">Ans</div>
+                </button>
+                <button class="btn btn-standard" data-func="exp" data-testid="button-exp">
+                    <div class="btn-secondary shift-label">π</div>
+                    <div class="btn-main">EXP</div>
+                </button>
+                <button class="btn btn-standard" data-func="7" data-testid="button-7">
+                    <div class="btn-main">7</div>
+                </button>
+                <button class="btn btn-standard" data-func="8" data-testid="button-8">
+                    <div class="btn-main">8</div>
+                </button>
+                <button class="btn btn-standard" data-func="9" data-testid="button-9">
+                    <div class="btn-main">9</div>
+                </button>
+                <button class="btn btn-standard" data-func="multiply" data-testid="button-multiply">
+                    <div class="btn-main">×</div>
+                </button>
+
+                <!-- Row 7 -->
+                <button class="btn btn-standard" data-func="calc" data-testid="button-calc">
+                    <div class="btn-secondary shift-label">SOLVE</div>
+                    <div class="btn-main">CALC</div>
+                </button>
+                <button class="btn btn-standard" data-func="matrix" data-testid="button-matrix">
+                    <div class="btn-secondary shift-label">VECTOR</div>
+                    <div class="btn-main">MATRIX</div>
+                </button>
+                <button class="btn btn-standard" data-func="4" data-testid="button-4">
+                    <div class="btn-main">4</div>
+                </button>
+                <button class="btn btn-standard" data-func="5" data-testid="button-5">
+                    <div class="btn-main">5</div>
+                </button>
+                <button class="btn btn-standard" data-func="6" data-testid="button-6">
+                    <div class="btn-main">6</div>
+                </button>
+                <button class="btn btn-standard" data-func="subtract" data-testid="button-subtract">
+                    <div class="btn-main">-</div>
+                </button>
+
+                <!-- Row 8 -->
+                <button class="btn btn-standard" data-func="stat" data-testid="button-stat">
+                    <div class="btn-secondary shift-label">DISTR</div>
+                    <div class="btn-main">STAT</div>
+                </button>
+                <button class="btn btn-standard" data-func="cmplx" data-testid="button-cmplx">
+                    <div class="btn-secondary shift-label">∠</div>
+                    <div class="btn-main">CMPLX</div>
+                </button>
+                <button class="btn btn-standard" data-func="1" data-testid="button-1">
+                    <div class="btn-main">1</div>
+                </button>
+                <button class="btn btn-standard" data-func="2" data-testid="button-2">
+                    <div class="btn-main">2</div>
+                </button>
+                <button class="btn btn-standard" data-func="3" data-testid="button-3">
+                    <div class="btn-main">3</div>
+                </button>
+                <button class="btn btn-standard" data-func="add" data-testid="button-add">
+                    <div class="btn-main">+</div>
+                </button>
+
+                <!-- Row 9 -->
+                <button class="btn btn-standard" data-func="base" data-testid="button-base">
+                    <div class="btn-secondary shift-label">BASE-N</div>
+                    <div class="btn-main">BASE</div>
+                </button>
+                <button class="btn btn-standard" data-func="reset" data-testid="button-reset">
+                    <div class="btn-secondary shift-label">CLR</div>
+                    <div class="btn-main">RESET</div>
+                </button>
+                <button class="btn btn-standard" data-func="0" data-testid="button-0">
+                    <div class="btn-main">0</div>
+                </button>
+                <button class="btn btn-standard" data-func="decimal" data-testid="button-decimal">
+                    <div class="btn-secondary shift-label">=</div>
+                    <div class="btn-main">.</div>
+                </button>
+                <button class="btn btn-standard" data-func="x10" data-testid="button-x10">
+                    <div class="btn-secondary shift-label">Ran#</div>
+                    <div class="btn-main">×10ˣ</div>
+                </button>
+                <button class="btn btn-standard btn-equals" data-func="equals" data-testid="button-equals">
+                    <div class="btn-main">=</div>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="calculator.js"></script>
+</body>
+</html>
